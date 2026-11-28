@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Console_educational_project._3._2
 {
-    internal interface Interface1
+    public interface Ihavemoney
     {
         decimal Getmoney();
     }

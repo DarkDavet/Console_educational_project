@@ -3,6 +3,7 @@ using Console_educational_project.task_2_1;
 using System.Text;
 using Console_educational_project._2._2;
 using Console_educational_project._3._1;
+using Console_educational_project._3._2;
 namespace Console_educational_project
 {
     internal class Program
@@ -71,7 +72,19 @@ namespace Console_educational_project
                 area_sum += area;
             }
             Console.WriteLine($"Общая площадь: {area_sum:F2}");
+            List<Ihavemoney> getmoney = new List<Ihavemoney>();
+            getmoney.Add(new Taxi(12.3));
+            getmoney.Add(new Book("Война и мир", 16));
+            decimal moneysum = 0;
+            foreach(Ihavemoney money in getmoney)
+            {
+                decimal Money = 0;
+                Money = money.Getmoney();
+                moneysum+= Money;
 
+
+            }
+            Console.WriteLine(moneysum);
         }
 
 
