@@ -34,6 +34,21 @@ namespace Console_educational_project
             // В переменную word положи слово и напечатай перевод.
             // Если слова в словаре нет — напечатай «Не знаю такого слова».
             // Проверь на словах dog и car
+            Dictionary< string, string > words = new Dictionary<string, string>();
+            words.Add("hello", "привет");
+            words.Add("one", "один");
+            words.Add("good", "хорошо");
+            words.Add("bad", "плохо");
+            words.Add("time", "время");
+            string word = "hello";
+            if (words.ContainsKey(word))
+            {
+                Console.WriteLine($"Перевод {word} : {words[word]}");
+            }
+            else
+            {
+                Console.WriteLine($"Перевод не найден");
+            }
         }
     }
 }
