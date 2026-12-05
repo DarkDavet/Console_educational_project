@@ -19,8 +19,15 @@ namespace Console_educational_project
             numbers.Add("Аня", "111-11-11");
             numbers.Add("Боря", "222-22-22");
             numbers.Add("Вика", "333-33-33");
+            numbers["Ваня"] = "444-44-44";
+            numbers["Ваня"] = "444-44-99";
 
-            string name = "Глеб";
+            foreach(KeyValuePair<string, string> pair in numbers)
+            {
+
+            }
+
+            string name = "Ваня";
             if (numbers.ContainsKey(name))
             {
                 Console.WriteLine($"Телефон {name}: {numbers[name]}");
@@ -49,6 +56,28 @@ namespace Console_educational_project
             {
                 Console.WriteLine($"Перевод не найден");
             }
+
+            //--------------Example____________________
+            string[] food_votes = { "пицца", "бургеры", "суши", "суп", "пицца", "суши", "пицца" };
+
+            Dictionary<string, int> result = new Dictionary<string, int>();
+
+            foreach (string food_vote in food_votes)
+            {
+                if (result.ContainsKey(food_vote))
+                {
+                    result[food_vote] = result[food_vote] + 1;
+                }
+                else
+                {
+                    result[food_vote] = 1;
+                }
+            }
+
+            //----------------------------------------------------------------
+
+            // Задача 2: Вот оценки класса за контрольную: int[] marks = { 6, 8, 6, 9, 6, 7, 7, 9};
+            // Посчитай, сколько было каждой оценки, и напечатай в виде шт.
         }
     }
 }
