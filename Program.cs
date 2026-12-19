@@ -101,6 +101,26 @@ namespace Console_educational_project
                 }
             }
             Console.WriteLine($"Итого: {total} BYN");
+
+            Dictionary<string,int> menu = new Dictionary<string,int>();
+            menu.Add("Котлета",80);
+            menu.Add("Компот",30);
+            menu.Add("Булочка",25);
+            menu.Add("Суп",60);
+            menu["Компот"] = 35;
+            string[] order = { "Суп", "Котлета", "Компот", "Пицца" };
+            int count = 0;
+            int totalprice = 0;
+            foreach (string item in order)
+            {
+                if (menu.ContainsKey(item))
+                {
+                    count++;
+                    totalprice += menu[item];
+                }
+                else { Console.WriteLine($"{item} нет в меню"); }
+            }
+            Console.WriteLine($"Итого: {totalprice} BYN Товаров в корзине {count}");
         }
     }
 }
