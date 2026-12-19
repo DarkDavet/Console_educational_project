@@ -78,6 +78,29 @@ namespace Console_educational_project
 
             // Задача 2: Вот оценки класса за контрольную: int[] marks = { 6, 8, 6, 9, 6, 7, 7, 9};
             // Посчитай, сколько было каждой оценки, и напечатай в виде шт.
+
+            //------------------------------------------------------------------
+            Dictionary<string, int> goods = new Dictionary<string, int>();
+            goods.Add("Хлеб", 2);
+            goods.Add("Молоко", 5);
+            goods.Add("Сыр", 8);
+
+            string[] cart = { "Хлеб", "Сыр", "Хлеб", "Торт" };
+
+            int total = 0;
+
+            foreach (string item in cart)
+            {
+                if (goods.ContainsKey(item))
+                {
+                    total += goods[item];
+                }
+                else
+                {
+                    Console.WriteLine($"{item} нет в продаже");
+                }
+            }
+            Console.WriteLine($"Итого: {total} BYN");
         }
     }
 }
