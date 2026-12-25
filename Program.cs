@@ -5,6 +5,7 @@ namespace Console_educational_project
     internal class Program
     {
         delegate int Operation(int a, int b);
+        delegate double TempConverter(double celsius);
         static void Main(string[] args)
         {
             {
@@ -48,7 +49,25 @@ namespace Console_educational_project
             {
                 return a * b;
             }
-
+            TempConverter converter = ToFarenheit;
+            Console.WriteLine($"100 °C в Фаренгейтах :{converter(100)}");
+            converter = ToKelvin;
+            Console.WriteLine($"100 °C в Кельвинах :{converter(100)}");
+            converter = Round10;
+            Console.WriteLine($"Округление до десятков 100 :{converter(100.5454)}");
+          
+            double ToFarenheit(double c)
+            {
+                return c * 9 / 5 + 32;
+            }
+            double ToKelvin(double c)
+            {
+                return c + 273.15;
+            }
+            double Round10(double c)
+            {
+                return Math.Round(c / 10) * 10;
+            }
             // Задание 1. Объяви делегат TempConverter, который принимает double (градусы Цельсия) и возвращает double.
             // Напиши два метода: ToFahrenheit (формула: c * 9 / 5 + 32) и ToKelvin (формула: c + 273.15).
             // Положи в одну переменную сначала первый метод, потом второй, и переведи 100 °C.
