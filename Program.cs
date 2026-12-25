@@ -48,13 +48,13 @@ namespace Console_educational_project
             words.Add("bad", "плохо");
             words.Add("time", "время");
             string word = "hello";
-            if (words.ContainsKey(word))
+            if(words.TryGetValue(word, out string value))
             {
-                Console.WriteLine($"Перевод {word} : {words[word]}");
+                Console.WriteLine($"{word} - {value}");
             }
             else
             {
-                Console.WriteLine($"Перевод не найден");
+                Console.WriteLine($"Error");
             }
 
             //--------------Example____________________
@@ -108,6 +108,7 @@ namespace Console_educational_project
             menu.Add("Булочка",25);
             menu.Add("Суп",60);
             menu["Компот"] = 35;
+            menu.Remove("Компот");
             string[] order = { "Суп", "Котлета", "Компот", "Пицца" };
             int count = 0;
             int totalprice = 0;
